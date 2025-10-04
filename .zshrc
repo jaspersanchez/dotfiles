@@ -6,6 +6,7 @@ export EZA_CONFIG_DIR="$HOME/.config/eza"
 alias reload-zsh="source $HOME/.zshrc"
 alias edit-zsh="nvim $HOME/.zshrc"
 alias v="nvim"
+alias t="tmux"
 alias globalenv="source ~/.python_envs/global_env/bin/activate"
 
 # ==========================
