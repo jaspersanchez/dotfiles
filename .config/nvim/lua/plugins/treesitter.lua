@@ -34,4 +34,5 @@ return {
       },
     })
   end,
+  -- TODO: Add text object module
 }
