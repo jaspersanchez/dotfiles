@@ -44,20 +44,23 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 -- Change the Diagnostic symbols in the sign column (gutter)
 local signs = {
-  Error = " ", -- Font Awesome: times-circle
-  Warn = " ", -- Font Awesome: exclamation-triangle
-  Hint = "󰌶 ", -- Material Design: lightbulb-on (circle style)
-  Info = " ", -- Font Awesome: info-circle
+  ERROR = " ", -- Font Awesome: times-circle
+  WARN = " ", -- Font Awesome: exclamation-triangle
+  HINT = "󰌶 ", -- Material Design: lightbulb-on (circle style)
+  INFO = " ", -- Font Awesome: info-circle
 }
-for type, icon in pairs(signs) do
-  local hl = "DiagnosticSign" .. type
-  vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = "" })
-end
 
 -- show diagnostic on window
 vim.diagnostic.config({
   virtual_text = true,
-  signs = true,
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = signs.ERROR,
+      [vim.diagnostic.severity.WARN]  = signs.WARN,
+      [vim.diagnostic.severity.HINT]  = signs.HINT,
+      [vim.diagnostic.severity.INFO]  = signs.INFO,
+    }
+  },
   underline = true,
   update_in_insert = false,
   severity_sort = true,
