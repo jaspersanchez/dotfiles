@@ -1,4 +1,6 @@
+export VAULT_PATH="$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/second_brain"
 export EZA_CONFIG_DIR="$HOME/.config/eza"
+export PATH="$HOME/bin:$PATH"
 
 # ==========================
 # Aliases
@@ -8,6 +10,7 @@ alias edit-zsh="nvim $HOME/.zshrc"
 alias v="nvim"
 alias t="tmux"
 alias globalenv="source ~/.python_envs/global_env/bin/activate"
+alias sb="cd $VAULT_PATH"
 
 # ==========================
 # Fzf shell integration

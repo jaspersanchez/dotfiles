@@ -1,0 +1,31 @@
+#!/bin/zsh
+ARRAY=(A B C D E F G H I J K L M N O P Q R S T U V W X Y Z)
+
+# Check if current directory is inside the vault
+if [[ "$PWD" != "$VAULT_PATH"* ]]; then
+    echo "Not inside the vault. Exiting."
+    exit 0
+fi
+
+# Path to the Inbox folder
+INBOX="00 - Inbox"
+
+# Get current date in YYYYMMDD format
+DATE=$(date +"%Y%m%d")
+
+# Check if title argument is provided
+if [[ -n "$1" ]]; then
+    # Join all arguments with spaces, then convert to lowercase and replace spaces with hyphens
+    TITLE=$(echo "$*" | tr '[:upper:]' '[:lower:]' | tr ' ' '-')
+    FILENAME="$INBOX/${DATE}-${TITLE}.md"
+else
+    # Reliable 4-letter random string
+    RAND=""
+    for i in {1..4}; do
+        RAND+="${ARRAY[$((RANDOM % ${#ARRAY[@]} + 1))]}"
+    done
+    FILENAME="$INBOX/${DATE}-${RAND}.md"
+fi
+
+# Create the file and open it in Neovim
+touch "$FILENAME" && nvim "$FILENAME"

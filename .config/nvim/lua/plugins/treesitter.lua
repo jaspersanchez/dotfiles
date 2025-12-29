@@ -10,20 +10,24 @@ return {
 	config = function()
 		require("nvim-treesitter.configs").setup({
 			ensure_installed = {
+				"bash",
 				"c",
 				"lua",
+				"html",
 				"vim",
 				"vimdoc",
+				"python",
+				"json",
 				"query",
 				"markdown",
 				"markdown_inline",
 				"gitignore",
 				"git_config",
 				"tmux",
+				"dockerfile",
 			},
 			highlight = { enable = true },
 			indent = { enable = true },
-			autotag = { enable = true },
 			incremental_selection = {
 				enable = true,
 				keymaps = {
@@ -63,6 +67,14 @@ return {
 					-- `ap`.
 					include_surrounding_whitespace = true,
 				},
+			},
+		})
+
+		require("nvim-ts-autotag").setup({
+			opts = {
+				enable_close = true,
+				enable_rename = true,
+				enable_close_on_slash = false,
 			},
 		})
 	end,
